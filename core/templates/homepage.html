@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAX5 - Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            text-align: center;
+            color: white;
+        }
+        .logo {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            animation: pulse 2s infinite;
+        }
+        .logo span {
+            color: #ffd700;
+        }
+        .loader {
+            margin: 2rem auto;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid #fff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 3rem;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">MAX<span>5</span></div>
+        <div class="loader"></div>
+        <p>Loading amazing products...</p>
+        <a href="{% url 'explore' %}" class="btn">Enter Store</a>
+    </div>
+
+    <!-- Optional auto-redirect after 3 seconds -->
+    <script>
+        setTimeout(() => {
+            window.location.href = "{% url 'explore' %}";
+        }, 3000);
+    </script>
+</body>
+</html>

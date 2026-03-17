@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Account Settings</h1>
+<div class="settings-grid">
+    <!-- Profile Section -->
+    <div>
+        <h2>Profile</h2>
+        <form method="post" class="form-container" style="max-width: 100%;">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_first_name">First Name</label>
+                {{ form.first_name }}
+            </div>
+            <div class="form-group">
+                <label for="id_last_name">Last Name</label>
+                {{ form.last_name }}
+            </div>
+            <div class="form-group">
+                <label for="id_email">Email</label>
+                {{ form.email }}
+            </div>
+            <div class="form-group">
+                <label for="id_phone">Phone</label>
+                {{ form.phone }}
+            </div>
+            <div class="form-group">
+                <label for="id_address">Address</label>
+                {{ form.address }}
+            </div>
+            <button type="submit" class="btn">Update Profile</button>
+        </form>
+           {% if messages %}
+    		{% for message in messages %}
+        		<div class="success-message">{{ message }}</div>
+    		{% endfor %}
+	   {% endif %}
+    </div>
+
+    <!-- Order History -->
+    <div>
+        <h2>Order History</h2>
+        <div class="orders-list">
+            {% for order in orders %}
+            <div class="order-item">
+                <p><strong>Order #{{ order.id }}</strong> - {{ order.created_at|date:"M d, Y" }}</p>
+                <ul>
+                    {% for item in order.items.all %}
+                    <li>{{ item.quantity }}x {{ item.product.name }} @ ${{ item.price }}</li>
+                    {% endfor %}
+                </ul>
+                <p><strong>Payment Method:</strong> {{ order.get_payment_method_display }}</p>
+                {% if order.transaction_id %}
+                    <p><strong>Transaction ID:</strong> {{ order.transaction_id }}</p>
+                {% endif %}
+                <!-- Delivery Partner Details -->
+                {% if order.delivery_partner %}
+                <div style="margin-top: 1rem; padding: 0.5rem; background: var(--accent-light); border-radius: 12px;">
+                    <p><strong>Delivery Partner:</strong> {{ order.get_delivery_partner_display }}</p>
+                    {% if order.tracking_number %}
+                        <p><strong>Tracking Number:</strong> {{ order.tracking_number }}</p>
+                    {% endif %}
+                    {% if order.estimated_delivery %}
+                        <p><strong>Estimated Delivery:</strong> {{ order.estimated_delivery }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p>No orders yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

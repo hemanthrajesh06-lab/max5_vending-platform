@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ store.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'stores' %}" style="display: inline-block; margin-bottom: 1rem;">&larr; Back to Stores</a>
+<h1>{{ store.name }}</h1>
+<p><strong>Address:</strong> {{ store.address }}</p>
+<p>{{ store.description }}</p>
+
+<h2>Products Available</h2>
+<div class="product-grid">
+    {% for item in products %}
+    <div class="product-card">
+        {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        {% else %}
+            <img src="https://via.placeholder.com/300x200" alt="Placeholder">
+        {% endif %}
+        <h3>{{ item.product.name }}</h3>
+        <p>{{ item.product.description|truncatewords:10 }}</p>
+        <div class="price">${{ item.price }} (Store price)</div>
+        <p>Stock: {{ item.stock }}</p>
+        <!-- Optionally add to cart – you might need store context in cart later -->
+        <button class="btn add-to-cart" data-id="{{ item.product.id }}" data-store="{{ store.id }}">Add to Cart</button>
+    </div>
+    {% empty %}
+    <p>No products in this store.</p>
+    {% endfor %}
+</div>
+{% endblock %}

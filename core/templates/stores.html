@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Stores Near You{% endblock %}
+{% block content %}
+<h1>Our Partner Stores</h1>
+<div class="store-grid">
+    {% for store in stores %}
+    <div class="store-card">
+        <h2><a href="{% url 'store_detail' store.id %}">{{ store.name }}</a></h2>
+        <p><strong>Address:</strong> {{ store.address }}</p>
+        <p>{{ store.description|truncatewords:20 }}</p>
+        <a href="{% url 'store_detail' store.id %}" class="btn">View Products</a>
+    </div>
+    {% empty %}
+    <p>No stores available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

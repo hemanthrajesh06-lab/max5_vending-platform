@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+        <h2>Order Summary</h2>
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>${{ item.product.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3>Total: ${{ total }}</h3>
+    </div>
+    <div>
+        <h2>Payment Details</h2>
+        <form method="post" class="form-container" style="max-width: 100%;">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="payment_method">Payment Method</label>
+                <select name="payment_method" id="payment_method" class="form-control" required>
+                    <option value="upi">UPI</option>
+                    <option value="card">Credit/Debit Card</option>
+                    <option value="cod">Cash on Delivery</option>
+                </select>
+            </div>
+            <div id="upi-fields" class="payment-fields">
+                <div class="form-group">
+                    <label for="upi_id">UPI ID</label>
+                    <input type="text" name="upi_id" id="upi_id" placeholder="example@okhdfcbank">
+                </div>
+            </div>
+            <div id="card-fields" class="payment-fields" style="display: none;">
+                <div class="form-group">
+                    <label for="card_number">Card Number</label>
+                    <input type="text" name="card_number" id="card_number" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-group">
+                    <label for="card_expiry">Expiry (MM/YY)</label>
+                    <input type="text" name="card_expiry" id="card_expiry" placeholder="MM/YY">
+                </div>
+                <div class="form-group">
+                    <label for="card_cvv">CVV</label>
+                    <input type="text" name="card_cvv" id="card_cvv" placeholder="123">
+                </div>
+            </div>
+            <button type="submit" class="btn">Place Order</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const paymentMethod = document.getElementById('payment_method');
+    const upiFields = document.getElementById('upi-fields');
+    const cardFields = document.getElementById('card-fields');
+
+    paymentMethod.addEventListener('change', function() {
+        const value = this.value;
+        upiFields.style.display = value === 'upi' ? 'block' : 'none';
+        cardFields.style.display = value === 'card' ? 'block' : 'none';
+    });
+</script>
+{% endblock %}

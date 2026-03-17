@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Explore Products{% endblock %}
+{% block content %}
+<div class="category-layout" style="display: grid; grid-template-columns: 250px 1fr; gap: 2rem;">
+    <!-- Category Sidebar -->
+    <div class="category-sidebar">
+        <h3>Categories</h3>
+        <ul>
+            <li><a href="{% url 'explore' %}" {% if not current_category %}class="active"{% endif %}>All</a></li>
+            <li><a href="?category=groceries" {% if current_category == 'groceries' %}class="active"{% endif %}>Groceries</a></li>
+            <li><a href="?category=electronics" {% if current_category == 'electronics' %}class="active"{% endif %}>Electronics</a></li>
+            <li><a href="?category=stationery" {% if current_category == 'stationery' %}class="active"{% endif %}>Stationery</a></li>
+            <li><a href="?category=snacks" {% if current_category == 'snacks' %}class="active"{% endif %}>Snacks and Bites</a></li>
+            <li><a href="?category=food_delivery" {% if current_category == 'food_delivery' %}class="active"{% endif %}>Food Delivery</a></li>
+            <li><a href="?category=shopping" {% if current_category == 'shopping' %}class="active"{% endif %}>Shopping</a></li>
+            <li><a href="?category=beverages" {% if current_category == 'beverages' %}class="active"{% endif %}>Beverages</a></li>
+        </ul>
+    </div>
+
+    <!-- Product Grid -->
+    <div>
+        <h1>{% if current_category %} {{ current_category|title }} {% else %} All Products {% endif %}</h1>
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200" alt="Placeholder">
+                {% endif %}
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description|truncatewords:15 }}</p>
+                <div class="price">${{ product.price }}</div>
+                <input type="number" id="qty-{{ product.id }}" value="1" min="1" max="{{ product.stock }}" class="quantity-input" style="width: 100%; margin-bottom: 0.5rem;">
+                <button class="btn add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
+            </div>
+            {% empty %}
+            <p>No products in this category.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
